@@ -1,0 +1,197 @@
+public partial class MainPage : ContentPage
+{
+    int count = 0;
+    double numero1, numero2;
+    public MainPage()
+    {
+        InitializeComponent();
+    }
+    private void BotonC_Clicked(object sender, EventArgs e)
+    {
+        Resultado.Text = "";
+        Muestra.Text = "";
+    }
+    private void Parentesis_Clicked(object sender, EventArgs e)
+    {
+
+    }
+    private void EliminarUno_Clicked(object sender, EventArgs e)
+    {
+        if (Resultado.Text.Length > 1)
+        {
+            Resultado.Text = Resultado.Text.Remove(Resultado.Text.Length - 1);
+        }
+        else
+        {
+            Resultado.Text = "0";
+        }
+    }
+
+    // Números
+    private void BotondeNumero_Clicked(object sender, EventArgs e)
+    {
+        Button boton = (Button)sender;
+        string numeroPresionado = boton.Text;
+
+        if (Muestra.Text == "0")
+        {
+            Resultado.Text = numeroPresionado;
+        }
+        else
+        {
+            Resultado.Text = Resultado.Text + numeroPresionado;
+        }
+    }
+
+    private void Punto_Clicked(object sender, EventArgs e)
+    {
+        Resultado.Text += ".";
+    }
+
+    // Operadores
+    private void Operador_Clicked(object sender, EventArgs e)
+    {
+        if (Resultado.Text.Contains("+") && !Resultado.Text.EndsWith("+") || Resultado.Text.Contains("-") && !Resultado.Text.EndsWith("-") || Resultado.Text.Contains("X") && !Resultado.Text.EndsWith("X") || Resultado.Text.Contains("/") && !Resultado.Text.EndsWith("/") || Resultado.Text.Contains("%") && !Resultado.Text.EndsWith("%"))
+        {
+            Calcular();
+        }
+
+        Button boton = (Button)sender;
+        string operadorPresionado = boton.Text;
+
+        if (Resultado.Text.EndsWith("+") || Resultado.Text.EndsWith("-") || Resultado.Text.EndsWith("X") || Resultado.Text.EndsWith("/") || Resultado.Text.EndsWith("%"))
+        {
+            Resultado.Text = Resultado.Text.Remove(Resultado.Text.Length - 1) + operadorPresionado;
+        }
+        else
+        {
+            Resultado.Text = Resultado.Text + operadorPresionado;
+        }
+    }
+
+    private void Igual_Clicked(object sender, EventArgs e)
+    {
+        Calcular();
+    }
+
+    private void Calcular()
+    {
+        if (Resultado.Text.Contains("+"))
+        {
+            numero1 = Convert.ToDouble(Resultado.Text.Split('+')[0].Trim());
+            numero2 = Convert.ToDouble(Resultado.Text.Split('+')[1].Trim());
+
+            Muestra.Text = Resultado.Text;
+            Resultado.Text = Convert.ToString(numero1 + numero2);
+        }
+        else if (Resultado.Text.Contains("-"))
+        {
+            numero1 = Convert.ToDouble(Resultado.Text.Split('-')[0].Trim());
+            numero2 = Convert.ToDouble(Resultado.Text.Split('-')[1].Trim());
+
+            Muestra.Text = Resultado.Text;
+            Resultado.Text = Convert.ToString(numero1 - numero2);
+        }
+        else if (Resultado.Text.Contains("X"))
+        {
+            numero1 = Convert.ToDouble(Resultado.Text.Split('X')[0].Trim());
+            numero2 = Convert.ToDouble(Resultado.Text.Split('X')[1].Trim());
+
+            Muestra.Text = Resultado.Text;
+            Resultado.Text = Convert.ToString(numero1 * numero2);
+        }
+        else if (Resultado.Text.Contains("/"))
+        {
+            numero1 = Convert.ToDouble(Resultado.Text.Split('/')[0].Trim());
+            numero2 = Convert.ToDouble(Resultado.Text.Split('/')[1].Trim());
+
+            if (numero2 == 0)
+            {
+                Muestra.Text = Resultado.Text;
+                Resultado.Text = "ERROR";
+            }
+            else
+            {
+                Muestra.Text = Resultado.Text;
+                Resultado.Text = Convert.ToString(numero1 / numero2);
+            }
+        }
+        else if (Resultado.Text.Contains("%"))
+        {
+            if (Resultado.Text.Split('%').Length == 2)
+            {
+                numero1 = Convert.ToDouble(Resultado.Text.Split('%')[0].Trim());
+                numero2 = Convert.ToDouble(Resultado.Text.Split('%')[1].Trim());
+
+                Muestra.Text = Resultado.Text;
+                Resultado.Text = Convert.ToString((numero1 * numero2) / 100);
+            }
+            else
+            {
+                numero1 = Convert.ToDouble(Resultado.Text.Split('%')[0].Trim());
+                Muestra.Text = Resultado.Text;
+                Resultado.Text = Convert.ToString(numero1 / 100);
+            }
+        }
+    }
+}
+
+
+
+
+ <ScrollView>
+     <VerticalStackLayout
+         Padding="30,0"
+         Spacing="25">
+         <Label x:Name="Muestra" Text="" FontSize="40" HorizontalOptions="End" Margin="35"/>
+         <Label x:Name="Resultado" Text="" FontSize="40" HorizontalOptions="End" Margin="35"/>
+
+         <Grid>
+             <Grid.RowDefinitions>
+                 <RowDefinition Height ="*"/>
+                 <RowDefinition Height ="*"/>
+                 <RowDefinition Height ="*"/>
+                 <RowDefinition Height ="*"/>
+                 <RowDefinition Height ="*"/>
+             </Grid.RowDefinitions>
+
+             <Grid.ColumnDefinitions>
+                 <ColumnDefinition Width="*"/>
+                 <ColumnDefinition Width="*"/>
+                 <ColumnDefinition Width="*"/>
+                 <ColumnDefinition Width="*"/>
+             </Grid.ColumnDefinitions>
+
+             <!--FILA 0-->
+             <Button x:Name="BotonC" Grid.Row="0" Grid.Column="0" Text="C" CornerRadius="30" BackgroundColor="Gray" Margin="5" Clicked="BotonC_Clicked"/>
+             <Button x:Name="EliminarUno" Grid.Row="0" Grid.Column="1" Text="⌫" CornerRadius="30" BackgroundColor="Gray" Margin="5" Clicked="EliminarUno_Clicked"/>
+             <Button x:Name="Porcentaje" Grid.Row="0" Grid.Column="2" Text="%" CornerRadius="30" BackgroundColor="Gray" Margin="5" Clicked="Operador_Clicked"/>
+             <Button x:Name="Dividir" Grid.Row="0" Grid.Column="3" Text="/" CornerRadius="30" Background="LightBlue" Margin="5" Clicked="Operador_Clicked"/>
+
+             <!--FILA 1-->
+             <Button x:Name="Num7" Grid.Row="1" Grid.Column="0" Text="7" CornerRadius="30" Background="DarkGray" Margin="5" Clicked="BotondeNumero_Clicked"/>
+             <Button x:Name="Num8" Grid.Row="1" Grid.Column="1" Text="8" CornerRadius="30" Background="DarkGray" Margin="5" Clicked="BotondeNumero_Clicked"/>
+             <Button x:Name="Num9" Grid.Row="1" Grid.Column="2" Text="9" CornerRadius="30" Background="DarkGray" Margin="5" Clicked="BotondeNumero_Clicked"/>
+             <Button x:Name="Multiplicacion" Grid.Row="1" Grid.Column="3" Text="X" CornerRadius="30" Background="LightBlue" Margin="5" Clicked="Operador_Clicked"/>
+
+             <!--FILA 2-->
+             <Button x:Name="Num4" Grid.Row="2" Grid.Column="0" Text="4" CornerRadius="30" Background="DarkGray" Margin="5" Clicked="BotondeNumero_Clicked"/>
+             <Button x:Name="Num5" Grid.Row="2" Grid.Column="1" Text="5" CornerRadius="30" Background="DarkGray" Margin="5" Clicked="BotondeNumero_Clicked"/>
+             <Button x:Name="Num6" Grid.Row="2" Grid.Column="2" Text="6" CornerRadius="30" Background="DarkGray" Margin="5" Clicked="BotondeNumero_Clicked"/>
+             <Button x:Name="Resta" Grid.Row="2" Grid.Column="3" Text="-" CornerRadius="30" Background="LightBlue" Margin="5" Clicked="Operador_Clicked"/>
+
+             <!--FILA 3-->
+             <Button x:Name="Num1" Grid.Row="3" Grid.Column="0" Text="1" CornerRadius="30" Background="DarkGray" Margin="5" Clicked="BotondeNumero_Clicked"/>
+             <Button x:Name="Num2" Grid.Row="3" Grid.Column="1" Text="2" CornerRadius="30" Background="DarkGray" Margin="5" Clicked="BotondeNumero_Clicked"/>
+             <Button x:Name="Num3" Grid.Row="3" Grid.Column="2" Text="3" CornerRadius="30" Background="DarkGray" Margin="5" Clicked="BotondeNumero_Clicked"/>
+             <Button x:Name="Suma" Grid.Row="3" Grid.Column="3" Text="+" CornerRadius="30" Background="LightBlue" Margin="5" Clicked="Operador_Clicked"/>
+
+             <!--FILA 4-->
+             <Button x:Name="Parentesis" Grid.Row="4" Grid.Column="0" Text="()" CornerRadius="30" Background="DarkGray" Margin="5" Clicked="Parentesis_Clicked"/>
+             <Button x:Name="Num0" Grid.Row="4" Grid.Column="1" Text="0" CornerRadius="30" Background="DarkGray" Margin="5" Clicked="BotondeNumero_Clicked"/>
+             <Button x:Name="Punto" Grid.Row="4" Grid.Column="2" Text="." CornerRadius="30" Background="DarkGray" Margin="5" Clicked="Punto_Clicked"/>
+             <Button x:Name="Igual" Grid.Row="4" Grid.Column="3" Text="="  CornerRadius="30" Background="Green" Margin="5" Clicked="Igual_Clicked"/>
+         </Grid>
+
+     </VerticalStackLayout>
+ </ScrollView>
